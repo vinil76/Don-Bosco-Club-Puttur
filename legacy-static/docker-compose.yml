@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    container_name: donbosco-puttur
+    ports:
+      - "8080:80"
+    # Live-edit: changes to index.html / assets show on browser refresh without rebuilding
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./assets:/usr/share/nginx/html/assets:ro
+    restart: unless-stopped

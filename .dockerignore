@@ -1,0 +1,10 @@
+node_modules
+.next
+legacy-static
+.git
+*.md
+Dockerfile
+docker-compose.yml
+data
+.env
+.env.*

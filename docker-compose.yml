@@ -1,0 +1,33 @@
+services:
+  # Production build — http://localhost:8080   (admin panel: http://localhost:8080/admin)
+  web:
+    build: .
+    container_name: donbosco-puttur
+    ports:
+      - "8080:3000"
+    env_file: .env            # ADMIN_PASSWORD, AUTH_SECRET (see .env.example)
+    volumes:
+      - donbosco-data:/app/data   # uploads + analytics survive rebuilds
+    restart: unless-stopped
+
+  # Dev server with hot reload — http://localhost:3000
+  # Run with: docker compose --profile dev up dev
+  dev:
+    profiles: ["dev"]
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- -H 0.0.0.0"
+    ports:
+      - "3000:3000"
+    env_file: .env
+    environment:
+      - WATCHPACK_POLLING=true
+      - NEXT_TELEMETRY_DISABLED=1
+      - DATA_DIR=/app/data
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+
+volumes:
+  donbosco-data:
