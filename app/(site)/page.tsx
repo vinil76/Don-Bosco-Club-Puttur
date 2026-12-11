@@ -1,7 +1,7 @@
 import Image from "next/image";
 import GalleryGrid from "@/components/GalleryGrid";
 import { Arrow, Book, Calendar, Camera, Church, House, Laurel, Play } from "@/components/Icons";
-import { club, work, updates, defaultGallery } from "@/lib/content";
+import { club, showLivestream, livestreamUrl, work, updates, defaultGallery } from "@/lib/content";
 import { listAlbums, listMedia, mediaUrl } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -42,7 +42,7 @@ export default async function Home() {
               </p>
               <div className="hero__actions">
                 <a href="#about" className="btn btn--gold btn--hero">Our Story <Arrow size={18} /></a>
-                <a href="#live" className="btn btn--outline-light btn--hero"><Play className="gold" size={15} /> Watch Livestream</a>
+                {showLivestream && <a href="#live" className="btn btn--outline-light btn--hero"><Play className="gold" size={15} /> Watch Livestream</a>}
               </div>
             </div>
           </div>
@@ -158,8 +158,8 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ---------- Livestream band ---------- */}
-        <section className="live" id="live">
+        {/* ---------- Livestream band (hidden while showLivestream is false) ---------- */}
+        {showLivestream && <section className="live" id="live">
           <Church className="live__church" />
           <div className="wrap live__inner">
             <span className="live__icon" aria-hidden="true"><span className="live__screen"><Play size={18} /></span><span className="live__dot" /></span>
@@ -167,9 +167,9 @@ export default async function Home() {
               <h2>Join Our Livestream</h2>
               <p>Watch our important events, celebrations and programmes live.</p>
             </div>
-            <a href="#live" className="btn btn--gold">{/* TODO: livestream URL */}<Play /> Go to Livestream <Arrow /></a>
+            <a href={livestreamUrl} className="btn btn--gold"><Play /> Go to Livestream <Arrow /></a>
           </div>
-        </section>
+        </section>}
     </>
   );
 }

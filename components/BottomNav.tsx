@@ -2,7 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Camera, House, News, PlayBox } from "./Icons";
+import { Book, Camera, House, News, PlayBox } from "./Icons";
+import { showLivestream } from "@/lib/content";
 
 /** Phone-only bar at the bottom of the screen: the most used places, always within thumb reach. */
 export default function BottomNav() {
@@ -19,7 +20,9 @@ export default function BottomNav() {
     { href: "/", label: "Home", Icon: House, active: pathname === "/" && !["#updates", "#live"].includes(hash) },
     { href: "/#updates", label: "Updates", Icon: News, active: pathname === "/" && hash === "#updates" },
     { href: "/gallery", label: "Photos", Icon: Camera, active: pathname.startsWith("/gallery") },
-    { href: "/#live", label: "Live", Icon: PlayBox, active: pathname === "/" && hash === "#live" },
+    showLivestream
+      ? { href: "/#live", label: "Live", Icon: PlayBox, active: pathname === "/" && hash === "#live" }
+      : { href: "/magazines", label: "Magazines", Icon: Book, active: pathname.startsWith("/magazines") },
   ];
 
   return (

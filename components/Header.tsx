@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav } from "@/lib/content";
+import { nav, showLivestream } from "@/lib/content";
 import { ChevronDown, HeartHand, PlayBox } from "./Icons";
 
 export default function Header() {
@@ -66,7 +66,7 @@ export default function Header() {
             ))}
           </ul>
           <div className="nav__actions">
-            <a href="/#live" className="btn btn--outline btn--sm" onClick={close}><PlayBox size={19} /> Livestream</a>
+            {showLivestream && <a href="/#live" className="btn btn--outline btn--sm" onClick={close}><PlayBox size={19} /> Livestream</a>}
             <a href="/#contact" className="btn btn--gold btn--sm" onClick={close}><HeartHand size={16} /> Contribute</a>
           </div>
         </nav>

@@ -1,5 +1,12 @@
 // All editable site content lives here.
 
+/**
+ * Livestream is hidden for now. To bring it back everywhere (hero button, header, phone bar,
+ * homepage band, footer link), set this to true and put the stream link in `livestreamUrl`.
+ */
+export const showLivestream = false;
+export const livestreamUrl = "#live"; // e.g. the club's YouTube channel /live page
+
 export const club = {
   name: "Don Bosco Club Puttur",
   legalName: "Don Bosco Club Puttur (Regd.)",
@@ -90,8 +97,13 @@ export const officeBearers = [
   { name: "John Cutinha", role: "Convenor" },
 ];
 
-export const footerLinks = [
+const allFooterLinks = [
   { title: "Quick Links", links: [["/#about", "About Us"], ["/#work", "Special Activities"], ["/#work", "Housing Projects"]] },
   { title: "Media", links: [["/gallery", "Gallery"], ["/audios", "Audios"], ["/magazines", "Magazines"]] },
   { title: "Stay Updated", links: [["/#updates", "Updates"], ["/#live", "Livestream"], ["#contact", "Contact"]] },
 ] as const;
+
+export const footerLinks = allFooterLinks.map((col) => ({
+  ...col,
+  links: col.links.filter(([href]) => showLivestream || href !== "/#live"),
+}));
