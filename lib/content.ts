@@ -18,8 +18,6 @@ export type NavItem = { href: string; label: string; children?: { href: string; 
 export const nav: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/#about", label: "About", children: [{ href: "/#about", label: "About Us" }, { href: "/#about", label: "Office Bearers" }] },
-  { href: "/#work", label: "Special Activities" },
-  { href: "/#work", label: "Housing Projects" },
   { href: "/gallery", label: "Gallery" },
   { href: "/audios", label: "Audios" },
   { href: "/magazines", label: "Magazines" },
